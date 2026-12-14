@@ -7,3 +7,6 @@
 - [Форма в Qt Designer](./0-2.md)
 - [Реакции интерфейса](./0-3.md)
 - [Таблицы в интерфейсе](./0-4.md)
+- [Управление роботом 1](./upravlenie-robotom-1.md)
+- [Безопасное управление](./bezopasnoe-upravlenie.md)
+- [Управление роботом 2](./upravlenie-robotom-2.md)

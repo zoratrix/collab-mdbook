@@ -1,4 +1,8 @@
 [book]
 title = "Коллаборативная робототехника"
-authors = ["Ekaterina Urbakh"]
+authors = [ "Ekaterina Urbakh" ]
 language = "en"
+
+[output.html]
+additional-css = [ "mdbook-editor.css" ]
+

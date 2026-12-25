@@ -1,0 +1,8 @@
+/* mdbook-editor: book style v1 */
+/* Центрируем изображения в содержимом книги. */
+#content img,
+.content img,
+main img {
+  display: block;
+  margin: 1.25em auto;
+}

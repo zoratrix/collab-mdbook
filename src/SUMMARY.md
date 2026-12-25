@@ -10,3 +10,5 @@
 - [Управление роботом 1](./upravlenie-robotom-1.md)
 - [Безопасное управление](./bezopasnoe-upravlenie.md)
 - [Управление роботом 2](./upravlenie-robotom-2.md)
+- [Сохранение журнала в файл](./sohranenie-zhurnala-v-fayl.md)
+- [Статистика по объектам манипуляции](./statistika-po-obektam-manipulyatsii.md)

@@ -1,0 +1,444 @@
+<!DOCTYPE HTML>
+<html lang="ru" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Форма в Qt Designer - Коллаборативная робототехника</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Учебник по коллаборативной робототехнике">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#f8f6fc">
+
+        <link rel="icon" href="favicon-4fe92dcd.svg">
+        <link rel="shortcut icon" href="favicon-b431d555.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/css/dopamine-1afb5ba5.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "light";
+            window.path_to_searchindex_js = "searchindex-781cbbac.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-b52f53ea.js"></script>
+    </head>
+    <body>
+    <a class="skip-link" href="#mdbook-content">Перейти к содержанию</a>
+    <div id="reading-progress" aria-hidden="true"><span id="reading-progress-fill"></span></div>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Горячие клавиши</h2>
+            <div>
+                <p><kbd>←</kbd> и <kbd>→</kbd> — перейти к соседней главе</p>
+                <p><kbd>S</kbd> или <kbd>/</kbd> — открыть поиск по учебнику</p>
+                <p><kbd>?</kbd> — показать эту подсказку</p>
+                <p><kbd>Esc</kbd> — закрыть подсказку</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = "light";
+            const html = document.documentElement;
+            html.classList.remove('rust', 'coal', 'navy', 'ayu');
+            html.classList.add('light');
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Содержание">
+            <div class="sidebar-head">
+                <a class="sidebar-brand" href="index.html" aria-label="Коллаборативная робототехника — на главную">
+                    <span class="sidebar-brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.4c.7 5.1 2.6 7 7.7 7.7-5.1.7-7 2.6-7.7 7.7-.7-5.1-2.6-7-7.7-7.7 5.1-.7 7-2.6 7.7-7.7Z" fill="currentColor"/><circle cx="19" cy="19" r="2.5" fill="#FF8052"/></svg>
+                    </span>
+                    <span class="sidebar-brand-copy">
+                        <span class="sidebar-brand-kicker">Учебник</span>
+                        <span class="sidebar-brand-title">Коллаборативная робототехника</span>
+                    </span>
+                </a>
+                <div id="reading-meter" class="reading-meter" role="progressbar" aria-label="Прочитано в главе" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="reading-meter-head"><span>Прочитано в главе</span><strong id="reading-meter-value">0%</strong></div>
+                    <div class="reading-meter-track"><span id="reading-meter-fill" class="reading-meter-fill"></span></div>
+                </div>
+            </div>
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Содержание" aria-label="Открыть или скрыть содержание" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Тема" aria-label="Тема" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list" hidden>
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Тема" role="menu" hidden>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Светлая</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button search-pill" type="button" title="Поиск (/)" aria-label="Открыть поиск" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                            <span class="search-pill-text">Поиск</span>
+                            <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Коллаборативная робототехника</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Печать страницы" aria-label="Печать страницы">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Что ищем? Например, «датчик»" aria-label="Поиск по учебнику" aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="форма-в-qt-designer"><a class="header" href="#форма-в-qt-designer">Форма в Qt Designer</a></h1>
+<p>В предыдущем параграфе мы добавляли виджеты кнопок <strong>вручную</strong> с помощью <code>move()</code>, указывали их координаты. </p>
+<p>Когда виджетов становится больше, так делать совершенно неудобно. Вот пример внешнего вида приложения, которое нужно разработать, из чемпионатного задания:</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/interface-1.png" alt="Пример интерфейса пульта"><span class="img-wrapper"><img src="img/interface-1.png" alt="Пример интерфейса пульта"></span></label></p>
+<p>Расписать все эти кнопки, ползунки и т.д. вручную будет очень трудно. </p>
+<p>Кроме того, жесткое задание положений виджетов делает невозможным <strong>адаптивное</strong> их перемещение при изменении размеров окна программы (а это оценивается в критериях к заданию). </p>
+<p>Для того, чтобы проще создавать приложения с большим количеством виджетов, можно использовать программу <em><strong>QtDesigner</strong></em> (устанавливается на компьютер вместе с библиотекой Qt). QtDesigner сохраняет <strong>форму</strong> (“дизайн” программы) как описание виджетов в формате XML. Код вашей программы при запуске читает это описание и создаёт настоящие объекты Qt.</p>
+<p>Процесс работы над приложением будет выглядеть так:</p>
+<ul>
+<li><strong>внешний вид</strong> собирается вручную в Qt Designer и сохраняется в файл <code>.ui</code>;</li>
+<li><strong>поведение</strong> остается в python файле: класс <code>MainWindow</code>, сигналы, слоты.</li>
+</ul>
+<h2 id="1-создаем-интерфейс-программы-в-qt-designer"><a class="header" href="#1-создаем-интерфейс-программы-в-qt-designer">1) Создаем интерфейс программы в Qt Designer</a></h2>
+<h3 id="запуск-qt-designer"><a class="header" href="#запуск-qt-designer">Запуск Qt Designer</a></h3>
+<p>Запустите Qt Designer. При запуске появится окно <strong>New Form</strong>. Выберите шаблон “MainWindow” (обязательно) и размер окна Screen Size (не обязательно):</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/qt-designer-1.png" alt="Новая форма в Qt Designer"><span class="img-wrapper"><img src="img/qt-designer-1.png" alt="Новая форма в Qt Designer"></span></label></p>
+<p>Окно программы выглядит так:</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/qt-designer-2.png" alt="Окно Qt Designer с панелями"><span class="img-wrapper"><img src="img/qt-designer-2.png" alt="Окно Qt Designer с панелями"></span></label></p>
+<p>Над формой есть панель инструментов с кнопками компоновки: вертикальная, горизонтальная, сетка, форма.</p>
+<h3 id="добавляем-виджеты-и-задаём-имена"><a class="header" href="#добавляем-виджеты-и-задаём-имена">Добавляем виджеты и задаём имена</a></h3>
+<p>Перетащите из <strong>Widget Box</strong> на форму:</p>
+<ul>
+<li>6 кнопок <code>Push Button</code>;</li>
+<li>2 радиокнопки <code>Radio Button</code>;</li>
+<li>2 метки <code>Label</code>;</li>
+<li>1 многострочное поле <code>Plain Text Edit</code>.</li>
+</ul>
+<p>Расположите примерно так, как показано ниже, <em>выравнивать не обязательно</em>, т.к. это мы сделаем позже. Также двойным кликом на каждом виджете измените его название:</p>
+<pre><code>[Вкл] [Выкл] [Пауза] [Экстр. тормоз] [Домой] [Ручной режим]
+○ По осям    ○ По координатам
+Состояние: [ ■ ]              ┌───────────────────────────┐
+                              │ журнал                    │
+                              └───────────────────────────┘
+</code></pre>
+<p>Далее нужно переименовать <em><strong>объекты</strong></em> виджетов. Именно по ним мы будем обращаться к виджетам из кода программы. Нажмите на виджет, в панели справа найдите свойство objectName и измените его согласно таблице:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Виджет</th><th>Класс</th><th><code>objectName</code></th><th><code>text</code></th></tr>
+</thead>
+<tbody>
+<tr><td>кнопка включения</td><td>QPushButton</td><td><code>btn_on</code></td><td>Вкл</td></tr>
+<tr><td>кнопка выключения</td><td>QPushButton</td><td><code>btn_off</code></td><td>Выкл</td></tr>
+<tr><td>кнопка паузы</td><td>QPushButton</td><td><code>btn_pause</code></td><td>Пауза</td></tr>
+<tr><td>аварийная кнопка</td><td>QPushButton</td><td><code>btn_estop</code></td><td>Экстренное торможение</td></tr>
+<tr><td>возврат в старт</td><td>QPushButton</td><td><code>btn_home</code></td><td>Возврат на старт</td></tr>
+<tr><td>ручной режим</td><td>QPushButton</td><td><code>btn_manual</code></td><td>Ручной режим</td></tr>
+<tr><td>режим по осям</td><td>QRadioButton</td><td><code>radio_joint</code></td><td>По осям</td></tr>
+<tr><td>режим по координатам</td><td>QRadioButton</td><td><code>radio_cart</code></td><td>По координатам</td></tr>
+<tr><td>метка состояния</td><td>QLabel</td><td><code>lbl_state</code></td><td>Выключен</td></tr>
+<tr><td>метка-индикатор</td><td>QLabel</td><td><code>lbl_lamp</code></td><td>(пусто)</td></tr>
+<tr><td>журнал</td><td>QPlainTextEdit</td><td><code>txt_log</code></td><td>(пусто)</td></tr>
+</tbody>
+</table>
+</div>
+<p>В  <code>objectName</code> используем только латиницу, цифры и нижнее подчеркивание <code>_</code>. Также используйте префиксы: <code>btn_</code> для кнопок, <code>radio_</code> для радиокнопок, <code>lbl_</code> для меток, <code>txt_</code> для текстовых полей.</p>
+<p>Далее нужно настроить окно программы. Выделите в Object Inspector верхний объект <code>MainWindow</code> (не <code>centralwidget</code>!) и в Property Editor:</p>
+<ul>
+<li><code>windowTitle</code> → <code>Пульт оператора</code>;</li>
+<li><code>geometry</code> → ширина <code>800</code>, высота <code>600</code>.</li>
+</ul>
+<p>В коде программы строки <code>self.setWindowTitle(...)</code> и <code>self.resize(...)</code> из параграфа 1 больше не нужны.</p>
+<p>Затем выравнивание. Выделите <strong>все</strong> виджеты в форме: нажмите <code>Ctrl+A</code> или обведите их мышкой. Затем нажмите на панели инструментов <strong>Lay out in a Grid</strong> (или <code>Form → Lay out in a Grid</code>).</p>
+<p>Что должно произойти:</p>
+<ul>
+<li>вокруг формы появится красная рамка;</li>
+<li>в Object Inspector под <code>centralwidget</code> появится <code>gridLayout</code>;</li>
+<li>виджеты встанут по ячейкам, перестанут наезжать друг на друга;</li>
+<li>при растягивании формы они будут менять размеры вместе с ней.</li>
+</ul>
+<p>Проверьте через <code>Form → Preview</code>: откроется предпросмотр формы. Если поменять размер окна, потянув за угол, виджеты должны разъехаться аккуратно, а не остаться на месте.</p>
+<p>На текущий момент интерфейс программы и дерево объектов должны выглядеть примерно так:</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/qt-designer-3.png" alt="Форма с виджетами и именами"><span class="img-wrapper"><img src="img/qt-designer-3.png" alt="Форма с виджетами и именами"></span></label></p>
+<p>Проверьте себя по дереву объектов: не осталось ли <code>pushButton_2</code>, <code>label</code> или <code>plainTextEdit</code>. Если осталось — выделите и переименуйте.</p>
+<p>Последняя настройка: журнал логов должен заполняться, конечно, автоматически. Пользователь не имеет возможности сам туда что-то написать. Можно для этого выставить свойство <code>readOnly</code> для виджета журнала. Выделите <code>txt_log</code>. В Property Editor найдите группу <code>QPlainTextEdit</code> и поставьте галочку <code>readOnly</code>:</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/qt-designer-4.png" alt="Свойство readOnly в Property Editor"><span class="img-wrapper"><img src="img/qt-designer-4.png" alt="Свойство readOnly в Property Editor"></span></label></p>
+<p>Также нужно убедиться, что радиокнопки работают верно. Они нужны для переключения режимов управления - либо по осям, либо по координатам. Одновременно оба режима быть не могут, то есть при нажатии одной вторая должна выключаться. Проверьте это в предпросмотре. Если обе радиокнопки могут быть нажаты одновременно, скорее всего, они лежат в разных контейнерах (<code>QGroupBox</code>) или у них отключён <code>autoExclusive</code>. Для нашей формы они должны быть в одной группе.</p>
+<h3 id="сохранение-формы-ui"><a class="header" href="#сохранение-формы-ui">Сохранение формы <code>.ui</code></a></h3>
+<p><strong>Создайте рядом с файлом кода вашей программы подпапку </strong><code>ui</code><strong>.</strong> В Designer выберите <code>File → Save As</code> и сохраните форму в созданной подпапке как:</p>
+<pre><code>mainwindow.ui
+</code></pre>
+<p>Если позже вы измените форму, просто сохраните <code>.ui</code> и запустите программу заново. Пересобирать ничего не нужно.</p>
+<h2 id="2-код-программы-с-формой-из-qtdesigner"><a class="header" href="#2-код-программы-с-формой-из-qtdesigner">2. Код программы с формой из QtDesigner</a></h2>
+<p>Создайте новый файл <code>.py</code> (например <code>app.py</code>). Общая структура кода будет такой же, как в прошлом параграфе.</p>
+<p>В <code>2.py</code> добавляются импорты <code>os</code> и <code>uic</code>, а <code>QPushButton</code> уберите, т.к. он не нужен из-за использования QtDesigner:</p>
+<pre><code class="language-python">import os # добавили
+import sys
+
+from PyQt5 import uic # добавили
+from PyQt5.QtWidgets import QApplication, QMainWindow
+</code></pre>
+<p>Сразу после импортов добавляем следующую строку, она дает программе доступ к файлам, чтобы найти проект из QtDesigner:</p>
+<pre><code class="language-python">BASE = os.path.dirname(os.path.abspath(__file__))
+</code></pre>
+<p>Далее пишем класс <code>MainWindow</code>. В <code>_init_</code> пропадают все команды создания кнопок, так же оставим пока только одну функцию кнопки (раньше кнопка называлась <code>btn1</code>, а функция <code>btn_on</code>. Теперь у нас кнопка называется <code>btn_on</code>, функцию назовем <code>on_power_on</code>)</p>
+<pre><code class="language-python">class MainWindow(QMainWindow):  # остается, как было
+    def __init__(self):         # остается, как было
+        super().__init__()      # остается, как было
+        uic.loadUi(os.path.join(BASE, "ui", "mainwindow.ui"), self) # команда для загрузки формы из QtDesigner
+        self.btn_on.clicked.connect(self.on_power_on) # переименовали кнопку и функцию
+
+    def on_power_on(self): # переименовали функцию
+        print("включено")
+</code></pre>
+<p>По сравнению с предыдущей программой получилось следующее:</p>
+<ul>
+<li><code>super().__init__()</code> остался на месте: окно всё ещё наследник <code>QMainWindow</code>;</li>
+<li><code>uic.loadUi(путь, self)</code> читает <code>.ui</code> и создаёт все виджеты внутри нашего окна;</li>
+<li>после этой строки появляются <code>self.btn_on</code>, <code>self.btn_off</code>, <code>self.lbl_state</code>, <code>self.txt_log</code> и остальные;</li>
+<li><code>self.btn_on.clicked.connect(...)</code> подключает сигнал так же, как в параграфе 1;</li>
+<li>методы <code>setWindowTitle</code>, <code>resize</code>, <code>move</code> и создание <code>QPushButton</code> исчезли: всё это теперь описано в <code>.ui</code>.</li>
+</ul>
+<h3 id="полный-код"><a class="header" href="#полный-код">Полный код</a></h3>
+<pre><code class="language-python">import os
+import sys
+
+from PyQt5 import uic
+from PyQt5.QtWidgets import QApplication, QMainWindow
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        uic.loadUi(os.path.join(BASE, "ui", "mainwindow.ui"), self)
+        self.btn_on.clicked.connect(self.on_power_on)
+
+    def on_power_on(self):
+        print("включено")
+
+
+app = QApplication(sys.argv)
+window = MainWindow()
+window.show()
+sys.exit(app.exec_())
+</code></pre>
+<h3 id="запуск"><a class="header" href="#запуск">Запуск</a></h3>
+<p>Запустите программу:</p>
+<pre><code class="language-powershell">python app.py
+</code></pre>
+<p>Должно открыться окно с формой. Проверьте:</p>
+<ul>
+<li>все шесть кнопок, две радиокнопки, состояние, лампа и журнал на месте;</li>
+<li>окно можно растянуть, виджеты не наезжают;</li>
+<li>журнал нельзя редактировать;</li>
+<li>нажатие на <code>btn_on</code> печатает <code>включено</code> в терминал.</li>
+</ul>
+<p>Остальные кнопки пока ничего не делают. </p>
+<h2 id="архитектура-программы"><a class="header" href="#архитектура-программы">Архитектура программы</a></h2>
+<p>Теперь проект разделён на две части (module_A - это название вашей папки с проектом, может быть другим):</p>
+<pre><code>module_A/
+├─ app.py                — поведение: класс MainWindow, сигналы, слоты
+└─ ui/
+   └─ mainwindow.ui    — внешний вид: виджеты, имена, layout
+</code></pre>
+<p><code>mainwindow.ui</code> — это описание формы. <code>uic.loadUi</code> читает его и создаёт объекты внутри <code>self</code>. Дальше код работает с ними как с обычными атрибутами.</p>
+<h2 id="задания-для-самостоятельного-выполнения"><a class="header" href="#задания-для-самостоятельного-выполнения">Задания для самостоятельного выполнения</a></h2>
+<h3 id="задание-1-открытиесохранение-файла"><a class="header" href="#задание-1-открытиесохранение-файла">Задание 1. Открытие/сохранение файла</a></h3>
+<p>Часто в программе бывает нужно открыть какой-то файл или сохранить куда-нибудь какой-нибудь файл. Попробуем сделать имитацию выбора пути для сохранения файла и кнопки “сохранить”</p>
+<p>В QtDesigner добавьте в форму:</p>
+<ul>
+<li><code>Line Edit</code> с <code>objectName = edt_path</code> — поле для пути к файлу;</li>
+<li><code>Push Button</code> с <code>objectName = btn_browse</code> и текстом «Обзор»;</li>
+<li><code>Push Button</code> с <code>objectName = btn_save</code> и текстом «Сохранить состояние».</li>
+</ul>
+<p>Разместите их в сетке, чтобы форма не разваливалась. Сохраните <code>.ui</code>.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/qt-designer-5.png" alt="qt-designer-5.png"><span class="img-wrapper"><img src="img/qt-designer-5.png" alt="qt-designer-5.png"></span></label></p>
+<p>В <code>app.py</code> добавьте методы:</p>
+<pre><code class="language-python">    def on_browse(self):
+        print(self.edt_path.text()) 
+
+    def on_save(self):
+        print("сохранено")
+</code></pre>
+<p>Первый метод печатает в терминал <code>self.edt_path.text()</code>, то есть тот текст (<code>.text()</code>), который написан в виджете <code>edt_path</code> (у нас это текстовое поле). Второй метод просто печатает “<code>сохранено</code>”.</p>
+<p>И подключите их в <code>__init__</code>:</p>
+<pre><code class="language-python">        self.btn_browse.clicked.connect(self.on_browse)
+        self.btn_save.clicked.connect(self.on_save)
+</code></pre>
+<p>Проверьте: текст из <code>edt_path</code> печатается в терминал, кнопка сохранения пишет «сохранено». </p>
+<h3 id="задание-2-режим-по-умолчанию"><a class="header" href="#задание-2-режим-по-умолчанию">Задание 2. Режим по умолчанию</a></h3>
+<p>По умолчанию при запуске программы у нас не выбран ни один переключатель radio button, то есть ни один из режимов управления. На практике в реальной программе это может вызвать проблемы - если пользователь забудет выбрать режим, то программа робота будет выдавать ошибку.</p>
+<p>Сделайте так, чтобы при запуске по умолчанию была выбрана опция “Управление по координатам”  (<code>radio_cart</code>):</p>
+<ul>
+<li>выделите её в Designer и поставьте <code>checked = true</code>;</li>
+</ul>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/qt-designer-6.png" alt="qt-designer-6.png"><span class="img-wrapper"><img src="img/qt-designer-6.png" alt="qt-designer-6.png"></span></label></p>
+<ul>
+<li>Создаем метод <code>on_mode</code>, этот метод будет делать следующее:</li>
+</ul>
+<p>Если радиокнопка “По осям” (radio_joint) выбрана (нажата), то в терминал выводится сообщение “Режим движения: по осям”. В противном случае выводится “Режим движения: по координатам”. Проверка, нажата ли радиокнопка, выполняется командой <code>название_виджета.isChecked()</code>:</p>
+<pre><code class="language-python">    def on_mode(self):
+        if self.radio_joint.isChecked():
+            print("Режим движения: по осям")
+        else:
+            print("Режим движения: по координатам")
+</code></pre>
+<p>В <code>init</code> прописываем подключение - метод <code>on_mode</code> вызовется в момент нажатия на радиокнопку одного, либо другого режима:</p>
+<pre><code class="language-python">        self.radio_cart.clicked.connect(self.on_mode)
+        self.radio_joint.clicked.connect(self.on_mode)
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper chapter-nav" aria-label="Навигация по главам">
+                            <a rel="prev" href="0-1.html" class="chapter-nav-link previous" aria-keyshortcuts="Left">
+                                <span class="chapter-nav-kicker"><span aria-hidden="true">←</span> Назад</span>
+                                <span class="chapter-nav-title">Простое окно программы с помощью PyQt</span>
+                            </a>
+                            <a rel="next prefetch" href="0-3.html" class="chapter-nav-link next" aria-keyshortcuts="Right">
+                                <span class="chapter-nav-kicker">Дальше <span aria-hidden="true">→</span></span>
+                                <span class="chapter-nav-title">Реакции интерфейса</span>
+                            </a>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Навигация по главам">
+                    <a rel="prev" href="0-1.html" class="nav-chapters previous" title="Предыдущая глава" aria-label="Предыдущая глава" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="0-3.html" class="nav-chapters next" title="Следующая глава" aria-label="Следующая глава" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-d20106e0.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/js/dopamine-5ea50680.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

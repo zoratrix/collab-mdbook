@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 460" role="img" aria-labelledby="robotArmTitle robotArmDesc">
+  <title id="robotArmTitle">Робот-манипулятор</title>
+  <desc id="robotArmDesc">Промышленный робот-манипулятор с раскрытым захватом на жёлтом круге.</desc>
+
+  <!-- фон и акценты -->
+  <circle cx="282" cy="232" r="174" fill="#FFE169"/>
+  <circle cx="409" cy="346" r="88" fill="#FFC1D9"/>
+  <circle cx="100" cy="324" r="55" fill="#B8DCFF"/>
+  <path d="M65 104c3 18 8 23 25 26-17 3-22 8-25 26-3-18-8-23-25-26 17-3 22-8 25-26Z" fill="#FF8052"/>
+  <path d="M456 95c2 13 6 17 19 19-13 2-17 6-19 19-2-13-6-17-19-19 13-2 17-6 19-19Z" fill="#6C5CF4"/>
+  <circle cx="80" cy="198" r="9" fill="#6C5CF4" opacity=".3"/>
+  <circle cx="454" cy="184" r="11" fill="#FFE169"/>
+  <circle cx="141" cy="82" r="7" fill="#FF8052" opacity=".75"/>
+  <path d="M113 60v20M103 70h20" stroke="#6C5CF4" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  <path d="M435 398v16M427 406h16" stroke="#FF8052" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+
+  <!-- тень и основание -->
+  <ellipse cx="283" cy="423" rx="132" ry="17" fill="#1C223F" opacity=".11"/>
+  <rect x="220" y="347" width="126" height="67" rx="30" fill="#FFE169" stroke="#1C223F" stroke-width="8"/>
+  <rect x="238" y="381" width="90" height="21" rx="10.5" fill="#FF8052"/>
+  <circle cx="283" cy="354" r="25" fill="#FFFDF8" stroke="#1C223F" stroke-width="7"/>
+  <circle cx="283" cy="354" r="8" fill="#FF8052"/>
+
+  <!-- контуры сегментов манипулятора -->
+  <g fill="none" stroke="#1C223F" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M283 354 L205 236" stroke-width="56"/>
+    <path d="M205 236 L333 153" stroke-width="58"/>
+    <path d="M333 153 L412 214" stroke-width="52"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M283 354 L205 236" stroke="#6C5CF4" stroke-width="36"/>
+    <path d="M205 236 L333 153" stroke="#FF8052" stroke-width="38"/>
+    <path d="M333 153 L412 214" stroke="#6C5CF4" stroke-width="32"/>
+  </g>
+  <path d="M244 300 L238 285" stroke="#FFFDF8" stroke-width="7" stroke-linecap="round" opacity=".34"/>
+  <path d="M247 183 L263 172" stroke="#FFFDF8" stroke-width="7" stroke-linecap="round" opacity=".34"/>
+
+  <!-- шарниры -->
+  <circle cx="205" cy="236" r="35" fill="#FFFDF8" stroke="#1C223F" stroke-width="8"/>
+  <circle cx="205" cy="236" r="12" fill="#FF8052"/>
+  <circle cx="333" cy="153" r="32" fill="#FFE169" stroke="#1C223F" stroke-width="8"/>
+  <circle cx="333" cy="153" r="10" fill="#1C223F"/>
+  <circle cx="412" cy="214" r="28" fill="#FFE169" stroke="#1C223F" stroke-width="8"/>
+  <circle cx="412" cy="214" r="9" fill="#FF8052"/>
+
+  <!-- захват -->
+  <g transform="rotate(37 412 214)">
+    <rect x="409" y="187" width="46" height="54" rx="18" fill="#FFE169" stroke="#1C223F" stroke-width="8"/>
+    <path d="M451 200 Q477 193 490 171" fill="none" stroke="#1C223F" stroke-width="22" stroke-linecap="round"/>
+    <path d="M451 228 Q477 235 490 257" fill="none" stroke="#1C223F" stroke-width="22" stroke-linecap="round"/>
+    <path d="M451 200 Q477 193 490 171" fill="none" stroke="#FF8052" stroke-width="10" stroke-linecap="round"/>
+    <path d="M451 228 Q477 235 490 257" fill="none" stroke="#FF8052" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="488" cy="174" r="10" fill="#FFE169" stroke="#1C223F" stroke-width="6"/>
+    <circle cx="488" cy="254" r="10" fill="#FFE169" stroke="#1C223F" stroke-width="6"/>
+  </g>
+
+  <!-- искры у захвата -->
+  <path d="M452 128c2 12 5 15 17 17-12 2-15 5-17 17-2-12-5-15-17-17 12-2 15-5 17-17Z" fill="#6C5CF4"/>
+  <path d="M415 99c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z" fill="#FF8052"/>
+</svg>

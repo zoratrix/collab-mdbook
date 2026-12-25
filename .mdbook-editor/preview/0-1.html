@@ -1,0 +1,520 @@
+<!DOCTYPE HTML>
+<html lang="ru" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Простое окно программы с помощью PyQt - Коллаборативная робототехника</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Учебник по коллаборативной робототехнике">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#f8f6fc">
+
+        <link rel="icon" href="favicon-4fe92dcd.svg">
+        <link rel="shortcut icon" href="favicon-b431d555.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/css/dopamine-1afb5ba5.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "light";
+            window.path_to_searchindex_js = "searchindex-781cbbac.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-b52f53ea.js"></script>
+    </head>
+    <body>
+    <a class="skip-link" href="#mdbook-content">Перейти к содержанию</a>
+    <div id="reading-progress" aria-hidden="true"><span id="reading-progress-fill"></span></div>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Горячие клавиши</h2>
+            <div>
+                <p><kbd>←</kbd> и <kbd>→</kbd> — перейти к соседней главе</p>
+                <p><kbd>S</kbd> или <kbd>/</kbd> — открыть поиск по учебнику</p>
+                <p><kbd>?</kbd> — показать эту подсказку</p>
+                <p><kbd>Esc</kbd> — закрыть подсказку</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = "light";
+            const html = document.documentElement;
+            html.classList.remove('rust', 'coal', 'navy', 'ayu');
+            html.classList.add('light');
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Содержание">
+            <div class="sidebar-head">
+                <a class="sidebar-brand" href="index.html" aria-label="Коллаборативная робототехника — на главную">
+                    <span class="sidebar-brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.4c.7 5.1 2.6 7 7.7 7.7-5.1.7-7 2.6-7.7 7.7-.7-5.1-2.6-7-7.7-7.7 5.1-.7 7-2.6 7.7-7.7Z" fill="currentColor"/><circle cx="19" cy="19" r="2.5" fill="#FF8052"/></svg>
+                    </span>
+                    <span class="sidebar-brand-copy">
+                        <span class="sidebar-brand-kicker">Учебник</span>
+                        <span class="sidebar-brand-title">Коллаборативная робототехника</span>
+                    </span>
+                </a>
+                <div id="reading-meter" class="reading-meter" role="progressbar" aria-label="Прочитано в главе" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="reading-meter-head"><span>Прочитано в главе</span><strong id="reading-meter-value">0%</strong></div>
+                    <div class="reading-meter-track"><span id="reading-meter-fill" class="reading-meter-fill"></span></div>
+                </div>
+            </div>
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Содержание" aria-label="Открыть или скрыть содержание" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Тема" aria-label="Тема" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list" hidden>
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Тема" role="menu" hidden>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Светлая</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button search-pill" type="button" title="Поиск (/)" aria-label="Открыть поиск" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                            <span class="search-pill-text">Поиск</span>
+                            <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Коллаборативная робототехника</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Печать страницы" aria-label="Печать страницы">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Что ищем? Например, «датчик»" aria-label="Поиск по учебнику" aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="простое-окно-программы-с-помощью-pyqt"><a class="header" href="#простое-окно-программы-с-помощью-pyqt">Простое окно программы с помощью PyQt</a></h1>
+<p><strong>Задача параграфа:</strong> при запуске программы появляется окно с заголовком «Пульт оператора», две кнопки. При нажатии на кнопки в терминал выводятся разные значения</p>
+<pre><code>┌──────────────────────────────────────┐
+│ Пульт оператора                      │
+│  [ Вкл ]   [ Выкл ]                  │
+│                                      │
+└──────────────────────────────────────┘
+</code></pre>
+<hr>
+<p>В параграфе 0 мы разобрали классы и объекты: <code>class Dog:</code>, <code>__init__</code>, <code>self</code>, атрибуты и методы. Сегодня то же самое мы применим для создания программы с графическим интерфейсом.</p>
+<p>Кроме основ ООП нам понадобится библиотека PyQt - это библиотека Python для создания приложений с графическим интерфейсом. Библиотека помогает упростить создание интерфейса, добавлять кнопки, поля ввода, ползунки, меню и т.п.</p>
+<p>Чтобы проверить, установлена ли библиотека, в терминале нужно выполнить:</p>
+<pre><code class="language-powershell">python -c "import PyQt5; print('ok')"
+</code></pre>
+<p>Если <code>ModuleNotFoundError: No module named 'PyQt5'</code> то библиотеку нужно установить:</p>
+<pre><code class="language-powershell">pip install PyQt5
+</code></pre>
+<h2 id="1-создаем-окно"><a class="header" href="#1-создаем-окно">1. Создаем окно</a></h2>
+<p>Любое приложение на PyQt5 строится вокруг объекта QApplication (управляет циклом событий) и виджетов (элементов интерфейса)</p>
+<p>Создайте папку <code>module_A</code> и в ней файл <code>app.py</code>. Код программы начнем с импорта библиотек:</p>
+<pre><code class="language-python">import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow
+</code></pre>
+<p>Первая строка подключает встроенный модуль sys, чтобы программа могла получать параметры запуска и корректно закрываться; вторая строка импортирует из модуля виджетов PyQt5 (QtWidgets) два основных класса - основу всего приложения (QApplication) и пустое окно (QMainWindow).</p>
+<p>Далее создадим экземпляр приложения QApplication (еще раз - здесь приложение - это основной цикл обработки данных) и окно QMainWindow (буквально окно приложения, которое мы увидим):</p>
+<pre><code class="language-python">app = QApplication(sys.argv)
+window = QMainWindow()
+</code></pre>
+<p>Окно создано, чтобы его отобразить, используем метод show():</p>
+<pre><code class="language-python">window.show()
+</code></pre>
+<p>Наконец, нужно запустить основной цикл программы app. Чтобы это сделать, спользуется команда app.exec_(). Но этот цикл будет бесконечным. Чтобы мы могли его закрыть, добавим этот метод внутрь <code>sys.exit(что_закрываем)</code>:</p>
+<pre><code class="language-python">sys.exit(app.exec_())
+</code></pre>
+<p>Итого код целиком:</p>
+<pre><code class="language-python">import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow
+
+app = QApplication(sys.argv)
+window = QMainWindow()
+window.show()
+sys.exit(app.exec_())
+</code></pre>
+<p>Чтобы запустить программу, выполните в терминале:</p>
+<pre><code class="language-powershell">python app.py
+</code></pre>
+<p>Появится пустое окно. Если нажать на крестик, то программа завершится.</p>
+<hr>
+<h2 id="2-методы-window"><a class="header" href="#2-методы-window">2. Методы window</a></h2>
+<p>Пустого окна нам, конечно, недостаточно. Разберемся сначала с его внешним видом. Мы можем настроить название и размер окна. Название добавляется методом <code>setWindowTitle('название')</code>, а размер с помощью <code>resize(ширина, высота)</code>. Так как эти методы применяются к конкретному окну которое мы создаем в нашей программе, пишем их для window. Добавьте <strong>до</strong> <code>window.show()</code> две строки:</p>
+<pre><code class="language-python">window.setWindowTitle("Пульт оператора")
+window.resize(800, 600)
+</code></pre>
+<p>Файл целиком:</p>
+<pre><code class="language-python">import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow
+
+app = QApplication(sys.argv)
+
+window = QMainWindow()
+window.setWindowTitle("Пульт оператора")
+window.resize(800, 600)
+window.show()
+
+sys.exit(app.exec_())
+</code></pre>
+<p>Запустите программу. Появится окно 800×600 с заголовком «Пульт оператора».</p>
+<hr>
+<h2 id="3-свой-класс-для-окна"><a class="header" href="#3-свой-класс-для-окна">3. Свой класс для окна</a></h2>
+<p>Окно window мы выше создавали так: window = QMainWindow(). То есть как экземпляр класса из библиотеки QMainWindow(). В библиотеке у этого класса внутри кроме окна нет ни кнопок, ни полей ввода, ничего. А нам, конечно, пустого окна недостаточно. ЧТобы мы могли в своем окне создать виджеты и “привязать” их к этому окну, создадим свой класс окна, который будет наследником классса QMainWindow из библиотеки.</p>
+<p>В коде программы замените <code>window = QMainWindow()</code> на свой класс:</p>
+<pre><code class="language-python">import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow
+
+
+class MainWindow(QMainWindow):
+    pass # pass это заглушка, позже мы напишем вместо нее какой-то код
+
+
+app = QApplication(sys.argv)
+window = MainWindow()
+window.show()
+sys.exit(app.exec_())
+</code></pre>
+<p>Строки <code>setWindowTitle</code> и <code>resize</code> пока убираем, позже добавим их внутри своего класса.</p>
+<p>Если запусить сейчас программу, окно снова будет пустое, такое же как и раньше, но теперь это объект <strong>нашего</strong> класса. <code>MainWindow</code> умеет всё, что умеет <code>QMainWindow</code>: <code>show()</code>, <code>resize()</code>, <code>setWindowTitle()</code>. Плюс мы сможем добавить своё (а раньше не могли, т.к. мы не можем добавить что-то новое в класс из библиотеки).</p>
+<p>Теперь вернем настройки окна setWindowTitle и resize в наш класс. Чтобы все работало, в начале класса добавляем конструктор <code>__init__</code>:</p>
+<pre><code class="language-python">class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__() # эта строчка нужна, так как мы создали класс не с нуля, а на базе другого класса-родителя QMainWindow. 
+        self.setWindowTitle("Пульт оператора")
+        self.resize(800, 600)
+</code></pre>
+<p>В параграфе 0 строчки <code>super().__init__()</code> не было. Она появляется, если наш класс является наследником другого класса. Грубо говоря, она означает “Сначала добавь все что имеет и умеет родительский класс, а дальше читай что я добавил”. Поэтому эта строчка должна идти первой после <code>def __init__(self):</code>!!</p>
+<p>Файл целиком:</p>
+<pre><code class="language-python">import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow
+
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__() 
+        self.setWindowTitle("Пульт оператора")
+        self.resize(800, 600)
+
+
+app = QApplication(sys.argv)
+window = MainWindow()
+window.show()
+sys.exit(app.exec_())
+</code></pre>
+<p>Если запустить программу, внешне ничего не поменяется.</p>
+<h2 id="4-добавляем-кнопку"><a class="header" href="#4-добавляем-кнопку">4. Добавляем кнопку</a></h2>
+<p>Импортируем виджет кнопки. Для этого в начале программы в импорте из PyQt5.QtWidgets добавляенм <code>QPushButton</code>:</p>
+<pre><code class="language-python">from PyQt5.QtWidgets import QApplication, QMainWindow, QPushButton
+</code></pre>
+<p>Теперь можно добавить кнопку внутри нашего окна. <strong>В конце </strong><code>__init__</code> создаем экземпляр класса кнопки QPushButton (назовем ее <code>btn1</code>). У кнопки указываем 2 атрибута в скобках, первый - это ее название “Вкл”, а второй - это название окна, в котором кнопка будет находиться. Поскольку у нас описание кнопки находится внутри класса окна, окно здесь будет назваться <code>self</code>. Так же с помощью метода <code>move</code> мы укажем расположение кнопки (координаты ее в пикселях <code>move(X, Y)</code>):</p>
+<pre><code class="language-python">        self.btn1 = QPushButton("Вкл", self)
+        self.btn1.move(20, 20)
+</code></pre>
+<p>Класс теперь выглядит так:</p>
+<pre><code class="language-python">class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Пульт оператора")
+        self.resize(800, 600)
+
+        self.btn1 = QPushButton("Вкл", self)
+        self.btn1.move(20, 20)
+</code></pre>
+<p>Запустите программу. В левом верхнем углу окна появится кнопка «Вкл». <strong>Важно</strong> Координаты кнопки заданы жестко, поэтому при растяжении/уменьшении окна кнопка будет оставаться на одном и том же месте. Это можно будет изменить позже.</p>
+<hr>
+<h2 id="5-считываем-состояние-кнопки"><a class="header" href="#5-считываем-состояние-кнопки">5. Считываем состояние кнопки</a></h2>
+<p>Кнопка должна что-то делать. В электричестве кнопка замыкает цепь и по ней проходит электрический сигнал. В нашей графической программе мы можем написать любую функцию (метод), которая будет вызваться при нажатии кнопки. Создаем метод <code>btn_on()</code> в классе окна <strong>после</strong> <code>__init__</code>, с тем же отступом, что и <code>def __init__</code>:</p>
+<pre><code class="language-python">    def btn_on(self):
+        print("включено")
+</code></pre>
+<p>То есть при нажатии на кнопку мы хотим, чтобы в терминал вывелась надпись “включено”. Теперь надо сделать так, чтобы нажатие кнопки вызывало эту функцию. Последней строкой в <code>__init__</code> нужно написать метод <code>название_кнопки.clicked.connect(функция_которую_вызываем_при_нажатии):</code></p>
+<pre><code class="language-python">        self.btn1.clicked.connect(self.btn_on)
+</code></pre>
+<p><code>clicked</code> — это сигнал, приходящий, когда кнопку нажали. <code>.connect(...)</code> — это подписка основного цикла программы App на этот сигнал кнопки. Получается <code>"когда будет `clicked`, вызови вот этот метод"</code>. Метод, который вызывается каким-то сигналом (событием) в терминологии PyQt назвается “слот”</p>
+<p>Класс целиком:</p>
+<pre><code class="language-python">class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Пульт оператора")
+        self.resize(800, 600)
+
+        self.btn1 = QPushButton("Вкл", self)
+        self.btn1.move(20, 20)
+        self.btn1.clicked.connect(self.btn_on)
+
+    def btn_on(self): # этот метод не внутри __init__ а после
+        print("включено")
+</code></pre>
+<p>Запустите программу.  При каждом нажатии на кнопку в терминал выведется надпись “включено”.</p>
+<hr>
+<h2 id="6-вторая-кнопка"><a class="header" href="#6-вторая-кнопка">6. Вторая кнопка</a></h2>
+<p>Теперь попробуем добавить вторую кнопку. Там же в классе, внутри <code>__init__</code> после <code>btn1</code> создаем кнопку <code>btn2</code>, пусть это будет кнопка Выключения (сразу укажем событие при нажатии - вызов метода btn_off, ниже рапсишем этот метод):</p>
+<pre><code class="language-python">        self.btn2 = QPushButton("Выкл", self)
+        self.btn2.move(140, 20)
+        self.btn2.clicked.connect(self.btn_off)
+</code></pre>
+<p>Метод для этой кнопки записываем ниже (функция, которая будет выполняться при нажатии на эту кнопку):</p>
+<pre><code class="language-python">    def btn_off(self):
+        print("выключено")
+</code></pre>
+<p>Запустите программу. Теперь в окне будет две кнопки, нажатие на каждую вызовет свое событие</p>
+<hr>
+<h2 id="7-изменение-названия-кнопки-при-нажатии"><a class="header" href="#7-изменение-названия-кнопки-при-нажатии">7. Изменение названия кнопки при нажатии</a></h2>
+<p>Первая кнопка <code>btn1</code> у нас что-то включает, а вторая кнопка <code>btn2</code> выключает. пусть при нажатии на первую кнопку ее название меняется: было Вкл -&gt; нажали -&gt; стало Выкл В методе <code>btn_on</code> добавим строку с методом <code>setText</code>, он меняет текст виджета:</p>
+<pre><code class="language-python">        self.btn1.setText("Выкл")
+</code></pre>
+<p>В <code>btn_off</code> добавь:</p>
+<pre><code class="language-python">        self.btn1.setText("Вкл")
+</code></pre>
+<p>Методы теперь:</p>
+<pre><code class="language-python">    def btn_on(self):
+        print("включено")
+        self.btn1.setText("Выкл")
+
+    def btn_off(self):
+        print("выключено")
+        self.btn1.setText("Вкл")
+</code></pre>
+<p>Запустите программу. При нажатии на первую кнопку ее название изменится с “Вкл” на “Выкл”, и в терминале выведется “включено”. При нажатии на вторую кнопку название первой кнопки снова стане “Вкл”, а в терминале выведется “выключено”</p>
+<hr>
+<h2 id="8-полный-код-программы"><a class="header" href="#8-полный-код-программы">8. Полный код программы</a></h2>
+<p>Полный код программы:</p>
+<pre><code class="language-python">import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow, QPushButton
+
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Пульт оператора")
+        self.resize(800, 600)
+
+        self.btn1 = QPushButton("Вкл", self)
+        self.btn1.move(20, 20)
+        self.btn1.clicked.connect(self.btn_on)
+
+        self.btn2 = QPushButton("Выкл", self)
+        self.btn2.move(140, 20)
+        self.btn2.clicked.connect(self.btn_off)
+
+    def btn_on(self):
+        print("включено")
+        self.btn1.setText("Выкл")
+
+    def btn_off(self):
+        print("выключено")
+        self.btn1.setText("Вкл")
+
+
+app = QApplication(sys.argv)
+window = MainWindow()
+window.show()
+sys.exit(app.exec_())
+</code></pre>
+<hr>
+<h2 id="архитектура-программы"><a class="header" href="#архитектура-программы">Архитектура программы</a></h2>
+<h3 id="карта-объектов"><a class="header" href="#карта-объектов">Карта объектов</a></h3>
+<pre><code>app : QApplication          — приложение, одно на программу
+│
+└── window : MainWindow     — окно
+    ├── btn1 : QPushButton
+    └── btn2 : QPushButton
+</code></pre>
+<h3 id="кто-кого-вызывает"><a class="header" href="#кто-кого-вызывает">Кто кого вызывает</a></h3>
+<pre><code>btn1.clicked  ──▶  MainWindow.btn_on()
+btn2.clicked ──▶  MainWindow.btn_off()
+</code></pre>
+<p>Итого, из выполненной работы мы теперь знаем:</p>
+<ol>
+<li><strong>GUI — это объекты.</strong> Окно, кнопки, метки — объекты классов Qt. Мы создаём их и настраиваем.</li>
+<li><code>QApplication</code><strong> — одно на программу.</strong> Оно держит событийный цикл и общие настройки.</li>
+<li><strong>Своё окно — наследник </strong><code>QMainWindow</code><strong>.</strong> <code>super().__init__()</code> вызывает конструктор родителя и является обязательным.</li>
+<li><strong>Виджеты образуют дерево.</strong> <code>QPushButton("Вкл", self)</code> кладёт кнопку в окно. Окно — “родитель”, кнопка — “наследник”.</li>
+<li><strong>Сигналы и слоты.</strong> Кнопка сообщает о событии, метод обрабатывает это событие.</li>
+<li><code>app.exec_()</code><strong> держит программу запущенной.</strong> Без него окно мигнёт и закроется.</li>
+</ol>
+<hr>
+<h2 id="задание-для-самостоятельного-выполенения"><a class="header" href="#задание-для-самостоятельного-выполенения">Задание для самостоятельного выполенения</a></h2>
+<h3 id="задача-1-изменение-заголовка-окна"><a class="header" href="#задача-1-изменение-заголовка-окна">Задача 1. Изменение заголовка окна</a></h3>
+<p>Пусть при включении заголовок окна становится <code>"Пульт оператора — ВКЛ"</code>, а при выключении — <code>"Пульт оператора — ВЫКЛ"</code>. Используйте <code>self.setWindowTitle(...)</code> в обработчике.</p>
+<h3 id="задача-2-пять-кнопок-в-ряд"><a class="header" href="#задача-2-пять-кнопок-в-ряд">Задача 2. Пять кнопок в ряд</a></h3>
+<p>Напишите программу с графическим интерфейсом. В окне расположены пять кнопок в ряд. Каждая при нажатии печатает своё название: «кнопка 1», «кнопка 2» и так далее.</p>
+<p>Требования:</p>
+<ul>
+<li>пять отдельных атрибутов: <code>self.btn_1</code> … <code>self.btn_5</code>;</li>
+<li>пять методов: <code>on_btn_1</code> … <code>on_btn_5</code>;</li>
+<li>координаты по <code>x</code>: <code>20, 120, 220, 320, 420</code> (все на <code>y = 20</code>);</li>
+<li>каждая кнопка подключена к своему методу.</li>
+</ul>
+<hr>
+<h2 id="шпаргалка"><a class="header" href="#шпаргалка">Шпаргалка</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Что нужно</th><th>Как писать</th></tr>
+</thead>
+<tbody>
+<tr><td>Создать приложение</td><td><code>app = QApplication(sys.argv)</code></td></tr>
+<tr><td>Создать своё окно</td><td><code>window = MainWindow()</code></td></tr>
+<tr><td>Показать окно</td><td><code>window.show()</code></td></tr>
+<tr><td>Запустить цикл</td><td><code>sys.exit(app.exec_())</code></td></tr>
+<tr><td>Заголовок</td><td><code>self.setWindowTitle("...")</code></td></tr>
+<tr><td>Размер окна</td><td><code>self.resize(800, 600)</code></td></tr>
+<tr><td>Создать кнопку</td><td><code>self.btn = QPushButton("Текст", self)</code></td></tr>
+<tr><td>Поставить кнопку</td><td><code>self.btn.move(x, y)</code></td></tr>
+<tr><td>Подключить клик</td><td><code>self.btn.clicked.connect(self.method)</code></td></tr>
+<tr><td>Поменять текст</td><td><code>self.btn.setText("...")</code></td></tr>
+<tr><td>Прочитать текст</td><td><code>self.btn.text()</code></td></tr>
+</tbody>
+</table>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper chapter-nav" aria-label="Навигация по главам">
+                            <a rel="prev" href="0-0.html" class="chapter-nav-link previous" aria-keyshortcuts="Left">
+                                <span class="chapter-nav-kicker"><span aria-hidden="true">←</span> Назад</span>
+                                <span class="chapter-nav-title">База про ООП Oython</span>
+                            </a>
+                            <a rel="next prefetch" href="0-2.html" class="chapter-nav-link next" aria-keyshortcuts="Right">
+                                <span class="chapter-nav-kicker">Дальше <span aria-hidden="true">→</span></span>
+                                <span class="chapter-nav-title">Форма в Qt Designer</span>
+                            </a>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Навигация по главам">
+                    <a rel="prev" href="0-0.html" class="nav-chapters previous" title="Предыдущая глава" aria-label="Предыдущая глава" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="0-2.html" class="nav-chapters next" title="Следующая глава" aria-label="Следующая глава" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-d20106e0.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/js/dopamine-5ea50680.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

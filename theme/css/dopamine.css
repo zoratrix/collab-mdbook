@@ -665,7 +665,7 @@ html:not(.js) .reading-meter { display: none; }
     letter-spacing: -0.058em;
 }
 .hero h1::after { display: none; }
-.content .hero--long h1 { font-size: clamp(2.8rem, 3.2vw, 4.4rem); }
+.content .hero--long h1 { font-size: clamp(2.8rem, 3.1vw, 4.4rem); }
 .content .hero-lead {
     max-width: 30em;
     margin: 0 0 24px;
@@ -705,6 +705,9 @@ html:not(.js) .reading-meter { display: none; }
     align-items: stretch;
     margin: 26px 0 42px;
 }
+/* Компактные карточки для дополнительных материалов: без описаний. */
+.lesson-grid--materials .lesson-card { min-height: 218px; box-sizing: border-box; }
+.lesson-grid--materials .lesson-card .lesson-card-title { margin-top: 30px; margin-bottom: 0; }
 .lesson-card {
     --card-accent: #8a7bff;
     --card-accent-soft: #d8d1ff;
@@ -1294,7 +1297,7 @@ ul#mdbook-searchresults span.teaser { margin-top: 4px; color: #646983; font-size
     .content { padding-inline: 6px; }
     .content main { padding: 27px 20px 30px; border-radius: 22px; }
     .content h1 { font-size: 3.35rem; margin-bottom: 22px; padding-bottom: 18px; }
-    .content .hero--long h1 { font-size: clamp(2.4rem, 7.6vw, 3.2rem); }
+    .content .hero--long h1 { font-size: clamp(2.1rem, 7vw, 3.2rem); }
     .content h2 { font-size: 2.35rem; margin-top: 42px; }
     .content h3 { font-size: 2rem; }
     .hero { padding: 27px 20px 26px; border-radius: 22px; margin-bottom: 38px; }
@@ -1310,6 +1313,9 @@ ul#mdbook-searchresults span.teaser { margin-top: 4px; color: #646983; font-size
     .chapter-nav-link { padding: 15px 17px; border-radius: 17px; }
     .content pre { border-radius: 17px; }
     .content pre > code, .content pre > code.hljs { border-radius: 17px; }
+}
+@media (max-width: 350px) {
+    .content .hero--long h1 { font-size: 6.5vw; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

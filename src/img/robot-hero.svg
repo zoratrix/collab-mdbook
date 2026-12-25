@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 460" role="img" aria-labelledby="robotTitle robotDesc">
+  <title id="robotTitle">Улыбающийся робот</title>
+  <desc id="robotDesc">Добрый робот с антенной машет рукой на жёлтом круге.</desc>
+  <defs>
+    <linearGradient id="robotBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7B6BFF"/>
+      <stop offset="1" stop-color="#5447E8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- большой тёплый круг и цветные акценты -->
+  <circle cx="283" cy="229" r="170" fill="#FFE169"/>
+  <circle cx="406" cy="350" r="87" fill="#FFC1D9"/>
+  <circle cx="104" cy="320" r="53" fill="#B8DCFF"/>
+  <path d="M62 112c3 18 8 23 25 26-17 3-22 8-25 26-3-18-8-23-25-26 17-3 22-8 25-26Z" fill="#FF8052"/>
+  <path d="M448 98c2 13 6 17 19 19-13 2-17 6-19 19-2-13-6-17-19-19 13-2 17-6 19-19Z" fill="#5A4DF0"/>
+  <circle cx="79" cy="203" r="9" fill="#5A4DF0" opacity=".28"/>
+  <circle cx="457" cy="211" r="13" fill="#FFE169"/>
+  <circle cx="362" cy="48" r="8" fill="#FF8052" opacity=".72"/>
+  <path d="M96 53v22M85 64h22" stroke="#5A4DF0" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  <path d="M442 397v18M433 406h18" stroke="#FF8052" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+
+  <!-- тень и ноги -->
+  <ellipse cx="264" cy="416" rx="128" ry="17" fill="#1C223F" opacity=".11"/>
+  <rect x="200" y="376" width="52" height="34" rx="17" fill="#1C223F"/>
+  <rect x="278" y="376" width="52" height="34" rx="17" fill="#1C223F"/>
+
+  <!-- руки -->
+  <path d="M178 294c-46 0-82-22-94-67" fill="none" stroke="#1C223F" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="82" cy="214" r="23" fill="#FF8052" stroke="#1C223F" stroke-width="8"/>
+  <path d="M347 293c49 0 78-32 80-80" fill="none" stroke="#1C223F" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="427" cy="200" r="23" fill="#FFB5D1" stroke="#1C223F" stroke-width="8"/>
+  <path d="M438 150l10-18M462 163l20-8" stroke="#1C223F" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- корпус -->
+  <rect x="169" y="247" width="190" height="150" rx="52" fill="url(#robotBody)" stroke="#1C223F" stroke-width="8"/>
+  <rect x="225" y="287" width="78" height="68" rx="22" fill="#FFFDF8" stroke="#1C223F" stroke-width="6"/>
+  <path d="M264 298l7 19 19 7-19 7-7 19-7-19-19-7 19-7 7-19Z" fill="#FF8052"/>
+  <circle cx="198" cy="357" r="6" fill="#FFE169"/>
+  <circle cx="330" cy="357" r="6" fill="#FFE169"/>
+
+  <!-- голова и антенна -->
+  <path d="M264 92V55" stroke="#1C223F" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="264" cy="44" r="18" fill="#FF8052" stroke="#1C223F" stroke-width="8"/>
+  <circle cx="258" cy="38" r="5" fill="#FFFDF8" opacity=".9"/>
+  <circle cx="131" cy="180" r="24" fill="#FF8052" stroke="#1C223F" stroke-width="8"/>
+  <circle cx="397" cy="180" r="24" fill="#FF8052" stroke="#1C223F" stroke-width="8"/>
+  <rect x="135" y="92" width="258" height="176" rx="60" fill="#FFFDF8" stroke="#1C223F" stroke-width="8"/>
+  <rect x="164" y="127" width="200" height="101" rx="36" fill="#1C223F"/>
+  <circle cx="217" cy="171" r="20" fill="#FFE169"/>
+  <circle cx="224" cy="166" r="7" fill="#1C223F"/>
+  <circle cx="210" cy="162" r="5" fill="#FFFDF8"/>
+  <circle cx="307" cy="171" r="20" fill="#FFE169"/>
+  <circle cx="314" cy="166" r="7" fill="#1C223F"/>
+  <circle cx="300" cy="162" r="5" fill="#FFFDF8"/>
+  <path d="M235 198q27 20 57 0" fill="none" stroke="#FFE169" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="179" cy="222" r="10" fill="#FFB5D1"/>
+  <circle cx="349" cy="222" r="10" fill="#FFB5D1"/>
+</svg>
